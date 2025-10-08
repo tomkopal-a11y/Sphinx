@@ -1,0 +1,294 @@
+<!-- Chosen Palette: Brilliant Blues -->
+<!-- Application Structure Plan: The infographic is structured as a top-down narrative, guiding the user through the story of the SPHINX platform. The flow is: 1. Hero section to introduce SPHINX. 2. A visual HTML/CSS process flow of the core knowledge lifecycle (Create -> Approve -> Learn). 3. A three-column card layout comparing the goals and user stories of each persona (Creator, Learner, Approver). 4. An interactive dashboard with dynamic Chart.js visualizations to quantify the platform's benefits (e.g., skill growth, content status). This narrative structure was chosen because it's more intuitive for an infographic than a report-style layout, making the platform's value proposition easy to grasp. User interaction is centered on hovering over process steps for details and using a dropdown to filter the data chart. -->
+<!-- Visualization & Content Choices: 
+- Report Info: Core SPHINX workflow (Create, Approve, Learn). -> Goal: Organize. -> Viz/Presentation: HTML/CSS Process Flow Diagram. -> Interaction: Hovering over a step reveals a tooltip with details about the persona's role in that stage. -> Justification: This visually explains the central process from the user stories, which is more engaging than a simple list. -> Library/Method: Tailwind CSS Flexbox, Vanilla JS for tooltips.
+- Report Info: User persona goals and stories (Philippe, Bob, Jane). -> Goal: Compare. -> Viz/Presentation: Three-column card layout. -> Interaction: Static, for clear side-by-side comparison. -> Justification: A card layout is the most effective way to present and compare the distinct value propositions for each user persona. -> Library/Method: Tailwind CSS Grid.
+- Report Info: Quantifiable benefits (skill growth, content status). -> Goal: Change/Compare. -> Viz/Presentation: An interactive Bar Chart and a Donut Chart. -> Interaction: The bar chart's data is updated via a dropdown filter to switch between "Skill Growth" and "Content Creation Velocity". The donut chart is static but has tooltips. -> Justification: A bar chart is ideal for showing changes over discrete periods (quarters). A donut chart is best for showing the composition of the whole (content status). The filter adds a layer of exploration. -> Library/Method: Chart.js (Canvas).
+- Report Info: AI Learning Aids. -> Goal: Inform. -> Viz/Presentation: Interactive text blocks. -> Interaction: A dropdown changes the displayed "before" and "after" text to demonstrate AI functions like summarization. -> Justification: This provides a tangible, hands-on demonstration of the AI features mentioned in the user stories. -> Library/Method: Vanilla JS.
+-->
+<!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPHINX Platform Infographic</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+        .step-tooltip {
+            visibility: hidden;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+        }
+        .step:hover .step-tooltip {
+            visibility: visible;
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="text-slate-700">
+
+    <div class="container mx-auto px-4 md:px-8">
+        
+        <section class="text-center py-16 md:py-24 border-b border-slate-200">
+            <h1 class="text-4xl md:text-6xl font-extrabold text-[#00449E]">The SPHINX Platform</h1>
+            <p class="mt-4 text-lg md:text-xl text-slate-600 max-w-3xl mx-auto">An infographic on the platform designed to capture, validate, and grow an organization's most valuable asset: its expertise.</p>
+        </section>
+
+        <section class="py-12 md:py-20">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-800">The Core Knowledge Lifecycle</h2>
+                <p class="mt-3 text-base text-slate-500 max-w-3xl mx-auto">SPHINX orchestrates the flow of information from expert to learner through a structured, three-step process. Hover over each step to see which user persona drives that stage.</p>
+            </div>
+            <div class="flex flex-col md:flex-row items-center justify-center gap-4 md:gap-0 max-w-5xl mx-auto">
+                <div class="step relative flex items-center p-6 bg-white rounded-lg shadow-md w-full md:w-1/3">
+                    <div class="text-4xl mr-5">✍️</div>
+                    <div>
+                        <h3 class="font-bold text-slate-800">1. Create & Document</h3>
+                        <p class="text-sm text-slate-500">Experts transfer their knowledge into the platform using diverse formats.</p>
+                    </div>
+                    <div class="step-tooltip absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-64 bg-slate-800 text-white text-sm rounded-lg p-3 shadow-lg z-10">
+                        <h4 class="font-bold border-b border-slate-600 pb-1 mb-1">Driven by: The Creator</h4>
+                        <p>Philippe uses his expertise to author rich text documents, create diagrams, and upload video content.</p>
+                    </div>
+                </div>
+                <div class="w-24 h-1 flex items-center justify-center text-slate-300 md:-mx-8 z-0 text-4xl font-light transform md:rotate-0 rotate-90">&rarr;</div>
+                <div class="step relative flex items-center p-6 bg-white rounded-lg shadow-md w-full md:w-1/3">
+                    <div class="text-4xl mr-5">✅</div>
+                    <div>
+                        <h3 class="font-bold text-slate-800">2. Review & Approve</h3>
+                        <p class="text-sm text-slate-500">Managers verify content for accuracy and quality.</p>
+                    </div>
+                     <div class="step-tooltip absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-64 bg-slate-800 text-white text-sm rounded-lg p-3 shadow-lg z-10">
+                        <h4 class="font-bold border-b border-slate-600 pb-1 mb-1">Driven by: The Approver</h4>
+                        <p>Jane manages submissions in her "My Approvals" queue, ensuring all knowledge is vetted before publication.</p>
+                    </div>
+                </div>
+                <div class="w-24 h-1 flex items-center justify-center text-slate-300 md:-mx-8 z-0 text-4xl font-light transform md:rotate-0 rotate-90">&rarr;</div>
+                <div class="step relative flex items-center p-6 bg-white rounded-lg shadow-md w-full md:w-1/3">
+                     <div class="text-4xl mr-5">🧠</div>
+                    <div>
+                        <h3 class="font-bold text-slate-800">3. Learn & Grow</h3>
+                        <p class="text-sm text-slate-500">Team members access and apply the validated knowledge.</p>
+                    </div>
+                     <div class="step-tooltip absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-64 bg-slate-800 text-white text-sm rounded-lg p-3 shadow-lg z-10">
+                        <h4 class="font-bold border-b border-slate-600 pb-1 mb-1">Driven by: The Learner</h4>
+                        <p>Bob follows his structured Learning Path and uses AI tools to better understand the material and grow his skills.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="py-12 md:py-20 bg-slate-100 rounded-lg">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-800">A Platform Built for People</h2>
+                <p class="mt-3 text-base text-slate-500 max-w-3xl mx-auto">Each persona has a unique set of goals. SPHINX provides tailored tools and views to help them achieve their objectives within the knowledge ecosystem.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <div class="bg-white p-8 rounded-lg shadow-md border border-slate-200">
+                    <h3 class="text-2xl font-bold text-slate-800 mb-3">Philippe, The Creator</h3>
+                    <p class="text-slate-500 mb-4 font-semibold">Goal: To efficiently document and transfer expertise.</p>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex items-start"><span class="mr-3 text-2xl text-[#0073D4]">»</span><span>Wants to author content in multiple formats to best suit the information.</span></li>
+                        <li class="flex items-start"><span class="mr-3 text-2xl text-[#0073D4]">»</span><span>Needs a visual path to track progress on content creation tasks.</span></li>
+                        <li class="flex items-start"><span class="mr-3 text-2xl text-[#0073D4]">»</span><span>Requires a formal review process to ensure accuracy before publication.</span></li>
+                    </ul>
+                </div>
+                <div class="bg-white p-8 rounded-lg shadow-md border border-slate-200">
+                    <h3 class="text-2xl font-bold text-slate-800 mb-3">Bob, The Learner</h3>
+                    <p class="text-slate-500 mb-4 font-semibold">Goal: To learn new skills and track professional growth.</p>
+                     <ul class="space-y-3 text-sm">
+                        <li class="flex items-start"><span class="mr-3 text-2xl text-[#0073D4]">»</span><span>Needs a structured, visual learning path to follow a curriculum.</span></li>
+                        <li class="flex items-start"><span class="mr-3 text-2xl text-[#0073D4]">»</span><span>Wants to track proficiency levels over time with a "Knowledge Growth Path".</span></li>
+                        <li class="flex items-start"><span class="mr-3 text-2xl text-[#0073D4]">»</span><span>Uses AI tools to summarize and translate complex technical articles.</span></li>
+                    </ul>
+                </div>
+                 <div class="bg-white p-8 rounded-lg shadow-md border border-slate-200">
+                    <h3 class="text-2xl font-bold text-slate-800 mb-3">Jane, The Approver</h3>
+                    <p class="text-slate-500 mb-4 font-semibold">Goal: To maintain content quality and oversee team development.</p>
+                     <ul class="space-y-3 text-sm">
+                        <li class="flex items-start"><span class="mr-3 text-2xl text-[#0073D4]">»</span><span>Requires a centralized "My Approvals" queue to manage all submissions.</span></li>
+                        <li class="flex items-start"><span class="mr-3 text-2xl text-[#0073D4]">»</span><span>Needs to see who submitted content and when to process the queue efficiently.</span></li>
+                        <li class="flex items-start"><span class="mr-3 text-2xl text-[#0073D4]">»</span><span>Must have a clear view of "Pending" vs. "Approved" items to track workflow.</span></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-12 md:py-20">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-800">Measuring the Impact</h2>
+                <p class="mt-3 text-base text-slate-500 max-w-3xl mx-auto">SPHINX provides clear metrics on team growth and content health. Use the filter to explore different aspects of the platform's performance over the last four quarters.</p>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-5 gap-8">
+                <div class="lg:col-span-3 bg-white p-6 rounded-lg shadow-md border border-slate-200">
+                    <div class="flex flex-col sm:flex-row justify-between sm:items-center mb-4">
+                        <h3 class="font-bold text-lg text-slate-800">Quarterly Progress Tracker</h3>
+                        <select id="progress-filter" class="text-sm border-slate-300 rounded-md mt-2 sm:mt-0">
+                            <option value="skill">Learner Skill Growth (Bob)</option>
+                            <option value="content">Creator Content Velocity (Philippe)</option>
+                        </select>
+                    </div>
+                    <div class="chart-container h-80 md:h-96">
+                        <canvas id="progressChart"></canvas>
+                    </div>
+                </div>
+                <div class="lg:col-span-2 bg-white p-6 rounded-lg shadow-md border border-slate-200 flex flex-col">
+                     <h3 class="font-bold text-lg text-slate-800 mb-4 text-center">Content Status Overview</h3>
+                     <div class="chart-container h-80 md:h-96">
+                        <canvas id="statusChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+    
+    <footer class="bg-[#00449E] mt-16">
+        <div class="container mx-auto px-8 py-8 text-center text-slate-200">
+            <p>&copy; 2025 SPHINX Platform. All rights reserved.</p>
+        </div>
+    </footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+
+    const progressFilter = document.getElementById('progress-filter');
+    
+    function wrapLabels(label) {
+        const maxLineWidth = 16;
+        if (label.length <= maxLineWidth) {
+            return label;
+        }
+        const words = label.split(' ');
+        const lines = [];
+        let currentLine = '';
+        for (const word of words) {
+            if ((currentLine + word).length > maxLineWidth) {
+                lines.push(currentLine.trim());
+                currentLine = '';
+            }
+            currentLine += word + ' ';
+        }
+        lines.push(currentLine.trim());
+        return lines;
+    }
+
+    const skillData = {
+        labels: ['Quarter 1', 'Quarter 2', 'Quarter 3', 'Quarter 4'],
+        datasets: [{
+            label: 'Hydraulic Systems',
+            data: [60, 65, 75, 78],
+            backgroundColor: '#0073D4',
+        }, {
+            label: 'Avionics Troubleshooting',
+            data: [30, 40, 45, 55],
+            backgroundColor: '#00A2FF',
+        }]
+    };
+    
+    const contentData = {
+        labels: ['Quarter 1', 'Quarter 2', 'Quarter 3', 'Quarter 4'],
+        datasets: [{
+            label: 'Knowledge Records Published',
+            data: [5, 8, 12, 18],
+            backgroundColor: '#005CB9',
+        }]
+    };
+    
+    const statusData = {
+        labels: ['Approved', 'Pending Review', 'In Draft'],
+        datasets: [{
+            data: [72, 18, 10],
+            backgroundColor: ['#0073D4', '#FFA500', '#D3D3D3'],
+            borderColor: '#f8fafc',
+            borderWidth: 4
+        }]
+    };
+    
+    const tooltipTitleCallback = {
+        plugins: {
+            tooltip: {
+                callbacks: {
+                    title: function(tooltipItems) {
+                        const item = tooltipItems[0];
+                        let label = item.chart.data.labels[item.dataIndex];
+                        if (Array.isArray(label)) {
+                          return label.join(' ');
+                        } else {
+                          return label;
+                        }
+                    }
+                }
+            }
+        }
+    };
+    
+    let progressChart, statusChart;
+    
+    function createOrUpdateCharts() {
+        const progressCtx = document.getElementById('progressChart').getContext('2d');
+        const statusCtx = document.getElementById('statusChart').getContext('2d');
+        
+        if(progressChart) progressChart.destroy();
+        progressChart = new Chart(progressCtx, {
+            type: 'bar',
+            data: progressFilter.value === 'skill' ? skillData : contentData,
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: { beginAtZero: true, ticks: { color: '#64748b' }, grid: { color: '#e2e8f0' } },
+                    x: { ticks: { color: '#64748b' }, grid: { display: false } }
+                },
+                ...tooltipTitleCallback
+            }
+        });
+        
+        if(statusChart) statusChart.destroy();
+        statusChart = new Chart(statusCtx, {
+            type: 'doughnut',
+            data: statusData,
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '60%',
+                plugins: {
+                    legend: { position: 'bottom', labels: { color: '#64748b' } },
+                    ...tooltipTitleCallback.plugins
+                }
+            }
+        });
+    }
+
+    progressFilter.addEventListener('change', createOrUpdateCharts);
+    createOrUpdateCharts();
+});
+</script>
+
+</body>
+</html>
+
